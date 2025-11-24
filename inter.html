@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استبيان إدمان الهاتف وجودة النوم</title>
+<style>
+body{font-family:sans-serif;padding:20px;background:#e6f2ff}
+.wrap{max-width:900px;margin:auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.q{margin:12px 0;font-weight:700}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opts label{padding:6px 12px;background:#f1f6fb;border-radius:6px;cursor:pointer;border:1px solid #ddd}
+.actions{margin-top:18px;text-align:center}
+button{padding:10px 18px;background:#1e90ff;color:#fff;border:none;border-radius:10px;cursor:pointer}
+button:hover{background:#1565c0}
+#resultBox{margin-top:12px;padding:12px;border:1px solid #ddd;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>استبيان إدمان الهاتف وجودة النوم</h1>
+<form id="mainForm">
+
+<!-- الجنس -->
+<div class="q">الجنس</div>
+<div class="opts">
+<label><input type="radio" name="gender" value="male" required> ذكر</label>
+<label><input type="radio" name="gender" value="female"> أنثى</label>
+</div>
+
+<!-- SAS 10 بنود -->
+<script>
+const sasQs=[
+  "أُهمِل بعض الأعمال المخططة بسبب استخدامي للهاتف.",
+  "أجد صعوبة في التركيز أثناء الدراسة.",
+  "أشعر بألم في المعصم أو الرقبة.",
+  "أشعر بالتوتر عند عدم استخدام الهاتف.",
+  "أفكر في الهاتف حتى بدون استخدامه.",
+  "أقضي وقتًا أطول مما خططت.",
+  "يخبرني من حولي أنني أستخدم الهاتف كثيرًا.",
+  "أستخدم الهاتف أطول مما أنوي.",
+  "أستخدم الهاتف للهروب من المشاعر السلبية.",
+  "أشعر بالقلق عند عدم استخدام الهاتف."
+];
+</script>
+<div id="sasArea"></div>
+<script>
+let sasHTML="";
+sasQs.forEach((t,i)=>{
+  sasHTML+=`<div class="q">${i+1}. ${t}</div>
+  <div class="opts">
+  ${[1,2,3,4,5].map(v=>`<label><input type="radio" name="q${i+1}" value="${v}" required>${v}</label>`).join('')}
+  </div>`;
+});
+document.addEventListener("DOMContentLoaded",()=>document.getElementById("sasArea").innerHTML=sasHTML);
+</script>
+
+<!-- PSQI 7 بنود -->
+<div class="q">1. كيف تُقيّم جودة نومك؟</div>
+<div class="opts">
+<label><input type="radio" name="s1" value="0" required>0 ممتاز</label>
+<label><input type="radio" name="s1" value="1">1 جيد</label>
+<label><input type="radio" name="s1" value="2">2 سيء</label>
+<label><input type="radio" name="s1" value="3">3 سيء جدًا</label>
+</div>
+
+<div class="q">2. كم دقيقة لتغفو؟</div>
+<div class="opts">
+<label><input type="radio" name="s2" value="0" required>0–15</label>
+<label><input type="radio" name="s2" value="1">16–30</label>
+<label><input type="radio" name="s2" value="2">31–60</label>
+<label><input type="radio" name="s2" value="3">>60</label>
+</div>
+
+<div class="q">3. ساعات النوم الفعلية</div>
+<div class="opts">
+<label><input type="radio" name="s3" value="0" required>>7</label>
+<label><input type="radio" name="s3" value="1">6–7</label>
+<label><input type="radio" name="s3" value="2">5–6</label>
+<label><input type="radio" name="s3" value="3"><5</label>
+</div>
+
+<div class="q">4. كفاءة النوم</div>
+<div class="opts">
+<label><input type="radio" name="s4" value="0" required>عالية</label>
+<label><input type="radio" name="s4" value="1">جيدة</label>
+<label><input type="radio" name="s4" value="2">قليلة</label>
+<label><input type="radio" name="s4" value="3">منخفضة جدًا</label>
+</div>
+
+<div class="q">5. اضطرابات النوم</div>
+<div class="opts">
+<label><input type="radio" name="s5" value="0" required>لم يحدث</label>
+<label><input type="radio" name="s5" value="1">أقل من مرة</label>
+<label><input type="radio" name="s5" value="2">1–2 أسبوعيًا</label>
+<label><input type="radio" name="s5" value="3">≥3 أسبوعيًا</label>
+</div>
+
+<div class="q">6. أدوية النوم</div>
+<div class="opts">
+<label><input type="radio" name="s6" value="0" required>لم يحدث</label>
+<label><input type="radio" name="s6" value="1">أقل من مرة</label>
+<label><input type="radio" name="s6" value="2">1–2 أسبوعيًا</label>
+<label><input type="radio" name="s6" value="3">≥3 أسبوعيًا</label>
+</div>
+
+<div class="q">7. صعوبة البقاء مستيقظًا</div>
+<div class="opts">
+<label><input type="radio" name="s7" value="0" required>لم يحدث</label>
+<label><input type="radio" name="s7" value="1">أقل من مرة</label>
+<label><input type="radio" name="s7" value="2">1–2 أسبوعيًا</label>
+<label><input type="radio" name="s7" value="3">≥3 أسبوعيًا</label>
+</div>
+
+<div class="actions">
+<button type="submit">إرسال وحساب النتائج</button>
+</div>
+<div id="resultBox"></div>
+</form>
+</div>
+
+<script>
+const WEB_APP_URL="ضع_رابط_WebApp_هنا";
+
+function getVal(name){return parseInt(document.querySelector(`[name="${name}"]:checked`)?.value || 0);}
+
+document.getElementById('mainForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+
+  const data={
+    gender: document.querySelector('[name="gender"]:checked').value,
+    q1:getVal('q1'), q2:getVal('q2'), q3:getVal('q3'), q4:getVal('q4'), q5:getVal('q5'),
+    q6:getVal('q6'), q7:getVal('q7'), q8:getVal('q8'), q9:getVal('q9'), q10:getVal('q10'),
+    s1:getVal('s1'), s2:getVal('s2'), s3:getVal('s3'), s4:getVal('s4'), s5:getVal('s5'), s6:getVal('s6'), s7:getVal('s7')
+  };
+
+  // حساب النتائج
+  let sasTotal=0; for(let i=1;i<=10;i++) sasTotal+=data['q'+i];
+  let psqiTotal=0; for(let i=1;i<=7;i++) psqiTotal+=data['s'+i];
+
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('resultBox').innerHTML=
+    `<b>نتائجك:</b><br>🔵 إدمان الهاتف: ${sasTotal}<br>🟣 جودة النوم: ${psqiTotal}`;
+
+  // إرسال البيانات إلى Google Sheet
+  try {
+    const res=await fetch(WEB_APP_URL,{  Module: modHelloWorld
+' Description: Demonstrates a production‑grade VBA template with
+'              Option Explicit, modular design, error handling, and
+'              inline documentation.
+'=====================================================================
+
+'---------------------------------------------------------------------
+' Procedure: RunHelloWorld
+' Purpose   : Entry point – displays a message and writes data to
+'             the active worksheet.
+'---------------------------------------------------------------------
+Public Sub RunHelloWorld()
+    On Error GoTo ErrHandler
+    
+    Dim wsTarget As Worksheet
+    Set wsTarget = ActiveSheet
+    
+    'Write greeting to cell A1
+    Call WriteToCell(wsTarget, "A1", "Hello, World!")
+    
+    'Log the operation in the Immediate Window
+    Debug.Print "RunHelloWorld completed successfully at " & Now
+    
+ExitProcedure:
+    Exit Sub
+
+ErrHandler:
+    Debug.Print "Error in RunHelloWorld: " & Err.Number & " - " & Err.Description
+    Resume ExitProcedure
+End Sub
+
+'---------------------------------------------------------------------
+' Procedure: WriteToCell
+' Purpose   : Writes a string value to a specified cell within a given
+'             worksheet. Demonstrates parameter validation and error
+'             handling.
+' Arguments :
+'   ws   - Worksheet object where the cell resides.
+'   sAddr- A1‑style address of the target cell (e.g., "B2").
+'   sVal - String value to write into the cell.
+'---------------------------------------------------------------------
+Public Sub WriteToCell(ByVal ws As Worksheet, ByVal sAddr As String, ByVal sVal As String)
+    On Error GoTo ErrHandler
+    
+    'Validate parameters
+    If ws Is Nothing Then Err.Raise vbObjectError + 513, , "Worksheet reference is required."
+    If Trim(sAddr) = vbNullString Then Err.Raise vbObjectError + 514, , "Cell address cannot be empty."
+    
+    'Write the value
+    ws.Range(sAddr).Value = sVal
+    
+ExitProcedure:
+    Exit Sub
+
+ErrHandler:
+    Debug.Print "Error in WriteToCell (Address: " & sAddr & "): " & Err.Number & " - " & Err.Description
+    Resume ExitProcedure
+End Sub
+
+'---------------------------------------------------------------------
+' Procedure: ClearGreeting
+' Purpose   : Clears the greeting message from cell A1.
+'---------------------------------------------------------------------
+Public Sub ClearGreeting()
+    On Error GoTo ErrHandler
+    
+    Dim wsTarget As Worksheet
+    Set wsTarget = ActiveSheet
+    
+    wsTarget.Range("A1").ClearContents
+    
+    Debug.Print "ClearGreeting executed at " & Now
+
+ExitProcedure:
+    Exit Sub
+
+ErrHandler:
+    Debug.Print "Error in ClearGreeting: " & Err.Number & " - " & Err.Description
+    Resume ExitProcedure
+End Sub
+      method:'POST',
+      body:JSON.stringify(data)
+    });
+    const txt=await res.text();
+    console.log(txt);
+  } catch(err){
+    alert("خطأ في إرسال البيانات: "+err);
+  }
+});
+</script>
+</body>
+</html>
